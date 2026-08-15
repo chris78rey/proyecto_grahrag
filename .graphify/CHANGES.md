@@ -309,3 +309,16 @@ Files changed: 1
  1 file changed, 27 insertions(+), 9 deletions(-)
 ```
 
+## 2d9f37672702c11187d9f9bc59d9f5a4dacff1bd — 2026-08-15T21:27:21Z
+
+**vps0001: integrar cambios restantes**
+
+Files changed: 2
+
+```
+ .graphify/CHANGES.md              | 147 ++++++++++++++++++++++++++++++++++++++
+ backend/app/ingestion/embedder.py |   4 +-
+ backend/app/workers/tasks.py      | 141 +++++++++++++++++++++++++++---------
+ 3 files changed, 257 insertions(+), 35 deletions(-)
+```
+
