@@ -1,0 +1,10 @@
+.omo/
+.codegraph/
+.git/
+node_modules/
+graphify-out/
+.opencode/
+openai.yaml
+*.json
+SKILL.md
+AGENTS.md

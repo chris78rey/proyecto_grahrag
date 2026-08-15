@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "active_work_id": "arquitectura-graphrag-saas",
+  "works": {
+    "arquitectura-graphrag-saas": {
+      "work_id": "arquitectura-graphrag-saas",
+      "active_plan": ".omo/plans/arquitectura-graphrag-saas.md",
+      "plan_name": "arquitectura-graphrag-saas",
+      "session_ids": ["opencode:sisyphus-main"],
+      "status": "completed",
+      "worktree_path": null
+    }
+  }
+}

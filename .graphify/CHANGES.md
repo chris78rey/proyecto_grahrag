@@ -111,3 +111,54 @@ Files changed: 1
  4 files changed, 161 insertions(+)
 ```
 
+## 23476019aba4fef0d8960327f79f922e1b3ea7b0 — 2026-08-15T20:02:02Z
+
+**docs: commit architecture phase outputs (architecture.md + 8 ADRs + contract.yaml)**
+
+Phase 1 outputs from .omo/plans/arquitectura-graphrag-saas.md, all marked
+[x] in the plan but never committed to git:
+
+- docs/architecture.md: canonical C4 architecture (context + containers)
+  covering the 6 components (experiencia-cliente, identidad-comercial,
+  api-orquestacion, ingestion-workers, conocimiento-datos, infraestructura)
+  with multi-tenant model, plan quotas (20/500/1000), manual payment flow
+  with 7-day grace, retention policy (30d conversations, RPO 24h, RTO <8h)
+
+- docs/adr/0001-0008.md: 8 architecture decision records
+  * 0001: multi-tenancy por organización
+  * 0002: pagos manuales con comprobante (sin Stripe)
+  * 0003: proveedor central de IA (OpenRouter)
+  * 0004: separación PostgreSQL/pgvector vs Neo4j
+  * 0005: enforcement arquitectónico estricto (contract.yaml + CI gates)
+  * 0006: retención de datos 30 días
+  * 0007: canales Web y Telegram
+  * 0008: modelos OpenRouter + OpenAI embeddings
+
+- architecture/contract.yaml: machine-readable contract mapping each of
+  the 10 mandatory components to expected module + mandatory test +
+  production metric, with 3 CI gates (ADR-0005 enforcement)
+
+- .omo/plans/arquitectura-graphrag-saas.md: TL;DR and details filled in
+  (placeholders replaced with actual plan content)
+
+- .graphify/CHANGES.md: carries the entry the post-commit hook wrote
+  for the previous commit (e2cfffb)
+
+Files changed: 11
+
+```
+ .graphify/CHANGES.md                               |  29 ++++
+ .omo/plans/arquitectura-graphrag-saas.md           | 116 +++++++++++++---
+ architecture/contract.yaml                         | 112 +++++++++++++++
+ docs/adr/0001-multi-tenancy-por-organizacion.md    |  21 +++
+ docs/adr/0002-pagos-manuales-con-comprobante.md    |  30 ++++
+ docs/adr/0003-proveedor-central-de-ia.md           |  22 +++
+ docs/adr/0004-separacion-postgresql-neo4j.md       |  24 ++++
+ .../0005-enforcement-arquitectonico-estricto.md    |  29 ++++
+ docs/adr/0006-retencion-de-datos-30-dias.md        |  23 ++++
+ docs/adr/0007-canales-web-y-telegram.md            |  22 +++
+ .../0008-modelos-openrouter-openai-embeddings.md   |  24 ++++
+ docs/architecture.md                               | 152 +++++++++++++++++++++
+ 12 files changed, 586 insertions(+), 18 deletions(-)
+```
+
