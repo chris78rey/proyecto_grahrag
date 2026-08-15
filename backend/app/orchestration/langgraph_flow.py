@@ -5,7 +5,7 @@ Pipeline: retrieve (pgvector) → expand (Neo4j) → validate → generate (Open
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
-from openai import OpenAI
+from openai import APIConnectionError, APIStatusError, AuthenticationError, OpenAI
 
 from app.core.config import get_settings
 
@@ -97,14 +97,32 @@ def _generate(state: RAGState) -> RAGState:
         f"Pregunta: {state['question']}"
     )
 
-    response = client.chat.completions.create(
-        model=settings.openrouter_model,
-        messages=[
-            {"role": "system", "content": _SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
-        temperature=0.2,
-    )
+    try:
+        response = client.chat.completions.create(
+            model=settings.openrouter_model,
+            messages=[
+                {"role": "system", "content": _SYSTEM_PROMPT},
+                {"role": "user", "content": user_prompt},
+            ],
+            temperature=0.2,
+        )
+    except AuthenticationError:
+        return {
+            **state,
+            "answer": "",
+            "warning": (
+                "La clave de OpenRouter no es válida o expiró. "
+                "Actualiza OPENROUTER_API_KEY en backend/.env."
+            ),
+            "citations": [],
+        }
+    except (APIConnectionError, APIStatusError):
+        return {
+            **state,
+            "answer": "",
+            "warning": "No se pudo contactar al proveedor de IA. Revisa OpenRouter e inténtalo de nuevo.",
+            "citations": [],
+        }
     content = response.choices[0].message.content or ""
     citations = [str(i + 1) for i in range(len(state["chunks"]))]
 
