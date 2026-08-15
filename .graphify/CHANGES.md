@@ -82,3 +82,32 @@ Files changed: 7
  9 files changed, 410 insertions(+)
 ```
 
+## e2cfffbe527697fd9486a884b3ce7c3d783348f6 — 2026-08-15T18:01:10Z
+
+**docs: add curated architecture ontology (9 communities + relationships + design rationale)**
+
+- .graphify/COMMUNITIES.json: 9 domain-level Spanish community labels
+  curated by hand, complementary to the 33 micro-clusters auto-detected
+  by graphify in graphify-out/.graphify_labels.json
+- .graphify/ARCHITECTURE.md: curated analysis with 4 sections
+  * Estado arquitectónico (current state vs declared contracts)
+  * Relaciones dinámicas inferidas (12 runtime edges)
+  * Relaciones semánticamente similares (9 cross-cutting equivalences)
+  * Relaciones conceptuales (38 product + Graphify relationships)
+  * Razones de diseño (# WHY, 14 entries)
+- AGENTS.md: new section 'Arquitectura curada (alto nivel)' tells agents
+  to read .graphify/ARCHITECTURE.md for product-architecture questions
+  and graphify path/query for code-level questions
+- .graphify/CHANGES.md: carries the entry that the post-commit hook
+  wrote for the previous commit (ab4a72e)
+
+Files changed: 1
+
+```
+ .graphify/ARCHITECTURE.md  | 109 +++++++++++++++++++++++++++++++++++++++++++++
+ .graphify/CHANGES.md       |  32 +++++++++++++
+ .graphify/COMMUNITIES.json |  11 +++++
+ AGENTS.md                  |   9 ++++
+ 4 files changed, 161 insertions(+)
+```
+

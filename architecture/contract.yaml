@@ -1,0 +1,112 @@
+﻿# Contrato arquitectónico — GraphRAG SaaS
+# ADR-0005: enforcement estricto. Un componente obligatorio sin código+prueba+telemetría bloquea CI.
+version: 1
+enforcement: strict
+
+components:
+  - id: experiencia-cliente.web-nextjs
+    obligatorio: true
+    proposito: "Aplicación web completa: gestión de organización, documentos, consultas y suscripciones"
+    modulo_esperado: frontend/app
+    prueba_obligatoria: tests/integration/test_web_routes.py
+    metrica_produccion: web_requests_total
+    flujos: [consulta, ingesta, suscripcion, administracion]
+    excepcion: null
+
+  - id: experiencia-cliente.bot-telegram
+    obligatorio: true
+    proposito: Canal de consulta del asistente con citas y estado de cuota
+    modulo_esperado: backend/app/bot
+    prueba_obligatoria: tests/integration/test_telegram_query.py
+    metrica_produccion: telegram_queries_total
+    flujos: [consulta]
+    excepcion: null
+
+  - id: identidad-comercial.api-fastapi
+    obligatorio: true
+    proposito: Autenticación, organizaciones, roles, suscripciones, comprobantes y límites
+    modulo_esperado: backend/app/api
+    prueba_obligatoria: tests/integration/test_auth_tenancy.py
+    metrica_produccion: auth_requests_total
+    flujos: [consulta, ingesta, suscripcion, administracion]
+    excepcion: null
+
+  - id: api-orquestacion.langgraph
+    obligatorio: true
+    proposito: "Coordinación del flujo de consulta: recuperación, validación y generación"
+    modulo_esperado: backend/app/orchestration/langgraph_flow.py
+    prueba_obligatoria: tests/integration/test_langgraph_query_flow.py
+    metrica_produccion: langgraph_queries_total
+    flujos: [consulta]
+    excepcion: null
+
+  - id: api-orquestacion.langchain
+    obligatorio: true
+    proposito: Carga, fragmentación, embeddings y recuperación de documentos
+    modulo_esperado: backend/app/ingestion/langchain_loader.py
+    prueba_obligatoria: tests/integration/test_langchain_chunking.py
+    metrica_produccion: langchain_documents_processed_total
+    flujos: [ingesta]
+    excepcion: null
+
+  - id: ingestion-workers.celery-redis
+    obligatorio: true
+    proposito: Procesamiento asíncrono de documentos y construcción del grafo
+    modulo_esperado: backend/app/workers
+    prueba_obligatoria: tests/integration/test_celery_ingestion.py
+    metrica_produccion: celery_tasks_completed_total
+    flujos: [ingesta]
+    excepcion: null
+
+  - id: conocimiento-datos.postgres-pgvector
+    obligatorio: true
+    proposito: Datos comerciales del SaaS, embeddings y búsqueda semántica
+    modulo_esperado: backend/app/storage/postgres.py
+    prueba_obligatoria: tests/integration/test_pgvector_search.py
+    metrica_produccion: pgvector_searches_total
+    flujos: [consulta, ingesta, suscripcion, administracion]
+    excepcion: null
+
+  - id: conocimiento-datos.neo4j
+    obligatorio: true
+    proposito: Entidades, conceptos y relaciones GraphRAG; ampliación de contexto
+    modulo_esperado: backend/app/storage/neo4j_graph.py
+    prueba_obligatoria: tests/integration/test_neo4j_expansion.py
+    metrica_produccion: graphrag_neo4j_traversals_total
+    flujos: [consulta, ingesta]
+    excepcion: null
+
+  - id: observabilidad.langsmith
+    obligatorio: true
+    proposito: Trazabilidad, calidad, errores y consumo de las consultas
+    modulo_esperado: backend/app/observability/langsmith.py
+    prueba_obligatoria: tests/integration/test_langsmith_tracing.py
+    metrica_produccion: langsmith_traces_total
+    flujos: [consulta, ingesta]
+    excepcion: null
+
+  - id: infraestructura-operacion.s3-documentos
+    obligatorio: true
+    proposito: Almacenamiento de documentos originales y backups externos
+    modulo_esperado: backend/app/storage/s3_store.py
+    prueba_obligatoria: tests/integration/test_s3_storage.py
+    metrica_produccion: s3_operations_total
+    flujos: [ingesta]
+    excepcion: null
+
+gates:
+  - id: gate-codigo
+    regla: "Todo componente con obligatorio: true debe existir en modulo_esperado antes del merge"
+    fase: ci
+    fallo: bloquear
+
+  - id: gate-prueba
+    regla: "Toda prueba_obligatoria debe ejecutarse y pasar en CI"
+    fase: ci
+    fallo: bloquear
+
+  - id: gate-telemetria
+    regla: "En el smoke test post-deploy, cada metrica_produccion debe emitir al menos un evento real"
+    fase: deploy
+    fallo: bloquear
+
