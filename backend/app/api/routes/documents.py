@@ -1,8 +1,9 @@
 """Rutas de documentos: subida, listado y eliminación (multi-tenant, ADR-0001)."""
+import logging
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile, status
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -13,9 +14,12 @@ from app.db.session import get_db
 from app.ingestion.text_extractor import SUPPORTED_EXTENSIONS
 from app.models import Document, Organization, OrganizationMember, OrgRole, User
 from app.services.quotas import check_storage_quota
+from app.storage.neo4j_graph import Neo4jStore
+from app.storage.postgres import delete_document_chunks
 from app.storage.s3_store import S3Store
 
 router = APIRouter(prefix="/organizations/{organization_id}/documents", tags=["documents"])
+logger = logging.getLogger(__name__)
 
 
 class DocumentOut(BaseModel):
@@ -87,3 +91,49 @@ def list_documents(
     _user, org, _membership = context
     query = select(Document).where(Document.organization_id == org.id).order_by(Document.created_at.desc())
     return list(db.scalars(query))
+
+
+@router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_document(
+    document_id: int,
+    context: tuple[User, Organization, OrganizationMember] = Depends(
+        require_org_role(OrgRole.OWNER, OrgRole.ADMIN)
+    ),
+    db: Session = Depends(get_db),
+) -> Response:
+    _user, org, _membership = context
+    document = db.scalar(
+        select(Document).where(Document.id == document_id, Document.organization_id == org.id)
+    )
+    if document is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Documento no encontrado")
+
+    document_storage_key = document.storage_key
+    try:
+        delete_document_chunks(db, org.id, document.id, commit=False)
+        db.delete(document)
+        db.commit()
+    except Exception as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="No se pudo completar la eliminación de la fuente",
+        ) from exc
+
+    # La base de datos es la fuente de verdad. Estas limpiezas no deben
+    # revertir un borrado ya confirmado si un servicio externo no responde.
+    try:
+        neo4j = Neo4jStore()
+        try:
+            neo4j.delete_document(document_id)
+        finally:
+            neo4j.close()
+    except Exception:
+        logger.exception("No se pudo limpiar el documento %s en Neo4j", document_id)
+
+    try:
+        S3Store().delete(document_storage_key)
+    except Exception:
+        logger.exception("No se pudo limpiar el archivo del documento %s", document_id)
+
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

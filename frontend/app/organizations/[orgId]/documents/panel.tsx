@@ -20,6 +20,7 @@ export default function DocumentsPanel({ organizationId }: Props) {
   const [docs, setDocs] = useState<DocumentItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -68,6 +69,20 @@ export default function DocumentsPanel({ organizationId }: Props) {
     }
   }
 
+  async function handleDelete(doc: DocumentItem) {
+    if (!window.confirm(`¿Eliminar "${doc.filename}"? Esta acción no se puede deshacer.`)) return;
+    setDeletingId(doc.id);
+    setError(null);
+    try {
+      await api.deleteDocument(organizationId, doc.id);
+      setDocs((current) => current.filter((item) => item.id !== doc.id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error al eliminar");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   return (
     <main className="mx-auto w-full max-w-3xl p-6">
       <header className="mb-6 flex items-center justify-between">
@@ -105,7 +120,17 @@ export default function DocumentsPanel({ organizationId }: Props) {
                 <p className="font-medium">{doc.filename}</p>
                 <p className="text-xs text-gray-500">{formatBytes(doc.size_bytes)}</p>
               </div>
-              <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">{doc.status}</span>
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">{doc.status}</span>
+                <button
+                  type="button"
+                  onClick={() => void handleDelete(doc)}
+                  disabled={deletingId === doc.id}
+                  className="text-xs text-red-600 hover:text-red-800 disabled:opacity-50"
+                >
+                  {deletingId === doc.id ? "Eliminando…" : "Eliminar"}
+                </button>
+              </div>
             </li>
           ))}
         </ul>

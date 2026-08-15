@@ -36,14 +36,21 @@ def upsert_chunks(db: Session, organization_id: int, document_id: int, chunks: l
     db.commit()
 
 
-def delete_document_chunks(db: Session, organization_id: int, document_id: int) -> None:
+def delete_document_chunks(
+    db: Session,
+    organization_id: int,
+    document_id: int,
+    *,
+    commit: bool = True,
+) -> None:
     db.execute(
         delete(EmbeddingRow).where(
             EmbeddingRow.organization_id == organization_id,
             EmbeddingRow.document_id == document_id,
         )
     )
-    db.commit()
+    if commit:
+        db.commit()
 
 
 def semantic_search(

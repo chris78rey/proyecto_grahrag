@@ -43,6 +43,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     }
     throw new ApiError(res.status, detail);
   }
+  if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }
 
@@ -99,6 +100,12 @@ export const api = {
       throw new ApiError(res.status, (await res.json().catch(() => ({ detail: res.statusText }))).detail);
     }
     return res.json() as Promise<DocumentItem>;
+  },
+
+  deleteDocument(orgId: number, documentId: number): Promise<void> {
+    return request<void>(`/organizations/${orgId}/documents/${documentId}`, {
+      method: "DELETE",
+    });
   },
 
   async runQuery(orgId: number, question: string): Promise<QueryResponse> {

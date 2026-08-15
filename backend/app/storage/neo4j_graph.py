@@ -54,6 +54,21 @@ class Neo4jStore:
             result = session.run(cypher, org_id=organization_id, terms=terms, limit=limit)
             return [record["n.name"] for record in result]
 
+    def delete_document(self, document_id: int) -> None:
+        """Delete a document node and entities left orphaned by it."""
+        cypher = (
+            "MATCH (doc:Document {id: $doc_id}) "
+            "OPTIONAL MATCH (doc)-[:MENTIONS]->(entity:Entity) "
+            "WITH doc, collect(entity) AS entities "
+            "DETACH DELETE doc "
+            "UNWIND entities AS entity "
+            "WITH entity "
+            "WHERE entity IS NOT NULL AND NOT (entity)--() "
+            "DELETE entity"
+        )
+        with self._driver.session() as session:
+            session.run(cypher, doc_id=document_id).consume()
+
     def graph_traversals_total(self) -> int:
         """Contador de traversals para telemetría (gate-telemetria del contrato)."""
         return 0
