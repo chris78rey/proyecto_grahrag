@@ -83,3 +83,12 @@ graphify-out/
   reflections/
     LESSONS.md         <- doc consolidado, re-indexado en graph.json
 ```
+
+## Arquitectura curada (alto nivel)
+
+Para preguntas de arquitectura de negocio — no de implementación concreta — leer:
+
+- **`.graphify/COMMUNITIES.json`** — 9 macro-comunidades curadas (Experiencia Web/Telegram, Identidad/Planes/Pagos, API/Orquestación IA, Ingesta Async, Conocimiento Vectorial/Grafo, Infraestructura/Despliegue, Memoria Graphify, Estilo de Agentes, Planificación). Coexisten con las 33 micro-comunidades estructurales de `graphify-out/.graphify_labels.json`; este archivo es la lectura de dominio.
+- **`.graphify/ARCHITECTURE.md`** — análisis curado de relaciones dinámicas, semánticas, conceptuales y razones de diseño (`# WHY`). Complementa `graphify-out/GRAPH_REPORT.md` con información que el grafo auto-generado no captura.
+
+Para preguntas tipo "¿cómo se relaciona X con Y a nivel de producto?", leer `ARCHITECTURE.md`. Para "¿qué funciones llaman a X?", usar `graphify path`.

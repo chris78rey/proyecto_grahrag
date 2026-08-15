@@ -50,3 +50,35 @@ Files changed: 2
  2 files changed, 200 insertions(+)
 ```
 
+## ab4a72e8a5b481e37cce9273a2a948f7e33099ab — 2026-08-15T17:50:19Z
+
+**chore: wire graphify as project knowledge graph with git-aware change tracking**
+
+- AGENTS.md: agent instructions for graphify, git status/diff validation,
+  and lessons-learned workflow (memory + reflect)
+- .graphify/CHANGES.md: per-commit change log backfilled from git history,
+  auto-extended by post-commit hook (uses 'git diff HEAD~1 HEAD' as truth)
+- .graphify/MEMORY-TEMPLATE.md: schema for save-result entries
+- .opencode/: graphify tool.execute.before plugin (queries graph before
+  every tool call) + opencode.json registration
+- post-commit hook: installed via 'graphify hook install', extended to
+  append structured entries to .graphify/CHANGES.md; hook also auto-runs
+  'graphify reflect' to consolidate graphify-out/memory/ into LESSONS.md
+- .agents/skills/i-have-adhd/: project-local ADHD output style
+- skills-lock.json: lockfile for project skills
+
+Files changed: 7
+
+```
+ .agents/skills/i-have-adhd/SKILL.md           | 140 ++++++++++++++++++++++++++
+ .agents/skills/i-have-adhd/agents/gemini.toml |  24 +++++
+ .agents/skills/i-have-adhd/agents/openai.yaml |   7 ++
+ .graphify/CHANGES.md                          |  52 ++++++++++
+ .graphify/MEMORY-TEMPLATE.md                  |  58 +++++++++++
+ .opencode/opencode.json                       |   5 +
+ .opencode/plugins/graphify.js                 |  28 ++++++
+ AGENTS.md                                     |  85 ++++++++++++++++
+ skills-lock.json                              |  11 ++
+ 9 files changed, 410 insertions(+)
+```
+
