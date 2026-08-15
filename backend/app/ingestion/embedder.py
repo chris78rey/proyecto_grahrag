@@ -15,11 +15,13 @@ class Embedder:
     def __init__(self) -> None:
         settings = get_settings()
         if settings.openai_api_key:
-            self._client = OpenAI(api_key=settings.openai_api_key)
+            self._client = OpenAI(api_key=settings.openai_api_key, timeout=30.0, max_retries=1)
         elif settings.openrouter_api_key:
             self._client = OpenAI(
                 base_url=_OPENROUTER_BASE_URL,
                 api_key=settings.openrouter_api_key,
+                timeout=30.0,
+                max_retries=1,
             )
         else:
             self._client = None

@@ -162,3 +162,150 @@ Files changed: 11
  12 files changed, 586 insertions(+), 18 deletions(-)
 ```
 
+## 6719a2797b5107c51d5fcb8ecc0dda34d9a8fea1 — 2026-08-15T20:29:11Z
+
+**feat: commit product implementation (backend + frontend + infra)**
+
+Project implementation that was sitting on disk untracked:
+- backend/: FastAPI app structure with all 6 architecture components
+  * api/routes/: auth, organizations, invitations, documents, queries, admin
+  * core/: config, security
+  * db/: session
+  * schemas/, services/, workers/, ingestion/ (embedder, langchain_loader,
+    text_extractor, entity_extractor), orchestration/langgraph_flow,
+    storage/ (postgres, neo4j_graph, s3_store), observability/langsmith,
+    bot/telegram
+  * tests/: contract, auth_rbac, quotas, sanitize_text, graphrag_phase2,
+    phase4_channels
+  * Dockerfile, pyproject.toml, .env.example
+
+- frontend/: Next.js app with App Router
+  * app/dashboard/, app/organizations/[orgId]/chat/, .../documents/
+  * lib/api.ts, lib/types.ts, proxy.ts
+  * package.json, package-lock.json, configs (next, tsconfig, postcss,
+    eslint)
+  * AGENTS.md, CLAUDE.md, README.md
+
+- infra: docker-compose.yml, tools/check_contract.py
+- config: .graphifyignore, .omo/boulder.json
+- opencode: opencode.json update (post-graphify-plugin install)
+
+EXCLUDED for safety (not in commit):
+- backend/.env (contains OPENROUTER_API_KEY, gitignored)
+- frontend/.env.local (NEXT_PUBLIC_API_URL, gitignored)
+- backend/data/documents/ (tenant user data)
+- backend/tmp/ (working files)
+- backend/.venv/, frontend/node_modules/, frontend/.next/,
+  __pycache__/, .pytest_cache/, .ruff_cache/ (gitignored)
+
+- .graphify/CHANGES.md: carries the entry the post-commit hook wrote
+  for the previous commit (2347601)
+
+Files changed: 75
+
+```
+ .graphify/CHANGES.md                               |   51 +
+ .graphifyignore                                    |   10 +
+ .omo/boulder.json                                  |   14 +
+ .opencode/opencode.json                            |    1 +
+ backend/.env.example                               |   10 +
+ backend/Dockerfile                                 |   16 +
+ backend/app/api/deps.py                            |   64 +
+ backend/app/api/routes/admin.py                    |   85 +
+ backend/app/api/routes/auth.py                     |   79 +
+ backend/app/api/routes/documents.py                |   89 +
+ backend/app/api/routes/invitations.py              |   66 +
+ backend/app/api/routes/organizations.py            |  166 +
+ backend/app/api/routes/queries.py                  |   54 +
+ backend/app/bot/__init__.py                        |    0
+ backend/app/bot/telegram.py                        |  131 +
+ backend/app/core/config.py                         |   69 +
+ backend/app/core/security.py                       |   27 +
+ backend/app/db/session.py                          |   23 +
+ backend/app/ingestion/__init__.py                  |    0
+ backend/app/ingestion/embedder.py                  |   39 +
+ backend/app/ingestion/entity_extractor.py          |   30 +
+ backend/app/ingestion/langchain_loader.py          |   17 +
+ backend/app/ingestion/text_extractor.py            |   49 +
+ backend/app/main.py                                |   39 +
+ backend/app/models/__init__.py                     |  200 +
+ backend/app/observability/__init__.py              |    0
+ backend/app/observability/langsmith.py             |   20 +
+ backend/app/orchestration/__init__.py              |    0
+ backend/app/orchestration/langgraph_flow.py        |  141 +
+ backend/app/schemas/auth.py                        |   26 +
+ backend/app/services/email.py                      |   66 +
+ backend/app/services/quotas.py                     |   71 +
+ backend/app/services/telegram_link.py              |   50 +
+ backend/app/storage/__init__.py                    |    0
+ backend/app/storage/neo4j_graph.py                 |   59 +
+ backend/app/storage/postgres.py                    |   61 +
+ backend/app/storage/s3_store.py                    |   50 +
+ backend/app/workers/__init__.py                    |    0
+ backend/app/workers/tasks.py                       |   61 +
+ backend/pyproject.toml                             |   67 +
+ backend/tests/conftest.py                          |   39 +
+ backend/tests/test_auth_rbac.py                    |   80 +
+ backend/tests/test_contract.py                     |   28 +
+ backend/tests/test_graphrag_phase2.py              |  103 +
+ backend/tests/test_phase4_channels.py              |  119 +
+ backend/tests/test_quotas.py                       |   95 +
+ backend/tests/test_sanitize_text.py                |   25 +
+ docker-compose.yml                                 |   68 +
+ frontend/.gitignore                                |   41 +
+ frontend/AGENTS.md                                 |    9 +
+ frontend/CLAUDE.md                                 |    1 +
+ frontend/README.md                                 |   36 +
+ frontend/app/dashboard/page.tsx                    |  117 +
+ frontend/app/favicon.ico                           |  Bin 0 -> 25931 bytes
+ frontend/app/globals.css                           |   26 +
+ frontend/app/layout.tsx                            |   28 +
+ frontend/app/organizations/[orgId]/chat/page.tsx   |    8 +
+ frontend/app/organizations/[orgId]/chat/panel.tsx  |  134 +
+ .../app/organizations/[orgId]/documents/page.tsx   |    8 +
+ .../app/organizations/[orgId]/documents/panel.tsx  |  115 +
+ frontend/app/page.tsx                              |   73 +
+ frontend/eslint.config.mjs                         |   18 +
+ frontend/lib/api.ts                                |  110 +
+ frontend/lib/types.ts                              |   46 +
+ frontend/next.config.ts                            |    7 +
+ frontend/package-lock.json                         | 6895 ++++++++++++++++++++
+ frontend/package.json                              |   26 +
+ frontend/postcss.config.mjs                        |    7 +
+ frontend/proxy.ts                                  |   27 +
+ frontend/public/file.svg                           |    1 +
+ frontend/public/globe.svg                          |    1 +
+ frontend/public/next.svg                           |    1 +
+ frontend/public/vercel.svg                         |    1 +
+ frontend/public/window.svg                         |    1 +
+ frontend/tsconfig.json                             |   34 +
+ tools/check_contract.py                            |   62 +
+ 76 files changed, 10391 insertions(+)
+```
+
+## 622de56865da29e4e1a0e0f338149c91bd3da885 — 2026-08-15T21:09:28Z
+
+**feat: permitir eliminar documentos**
+
+Files changed: 5
+
+```
+ backend/app/api/routes/documents.py                | 52 +++++++++++++++++++++-
+ backend/app/storage/neo4j_graph.py                 | 15 +++++++
+ backend/app/storage/postgres.py                    | 11 ++++-
+ .../app/organizations/[orgId]/documents/panel.tsx  | 27 ++++++++++-
+ frontend/lib/api.ts                                |  7 +++
+ 5 files changed, 108 insertions(+), 4 deletions(-)
+```
+
+## bb1abda4200e28a88b3211f494528250d1bb84b8 — 2026-08-15T21:23:26Z
+
+**vps0001**
+
+Files changed: 1
+
+```
+ backend/app/orchestration/langgraph_flow.py | 36 +++++++++++++++++++++--------
+ 1 file changed, 27 insertions(+), 9 deletions(-)
+```
+
