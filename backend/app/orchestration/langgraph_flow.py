@@ -15,6 +15,7 @@ class RAGState(TypedDict, total=False):
     organization_id: int
     chunks: list[dict[str, object]]
     entities: list[str]
+    graph_evidence: list[dict[str, object]]
     answer: str
     citations: list[str]
     warning: str | None
@@ -42,7 +43,7 @@ def _retrieve(state: RAGState) -> RAGState:
 def _expand(state: RAGState) -> RAGState:
     """Amplía contexto recorriendo entidades relacionadas en Neo4j."""
     if not state.get("chunks"):
-        return {**state, "entities": []}
+        return {**state, "entities": [], "graph_evidence": []}
 
     from app.ingestion.entity_extractor import extract_entities
     from app.storage.neo4j_graph import Neo4jStore
@@ -50,10 +51,14 @@ def _expand(state: RAGState) -> RAGState:
     terms = extract_entities(state["question"], top_n=5)
     graph = Neo4jStore()
     try:
-        related = graph.expand_context(state["organization_id"], terms, limit=10)
+        evidence = graph.expand_context_evidence(state["organization_id"], terms, limit=10)
     finally:
         graph.close()
-    return {**state, "entities": related}
+    return {
+        **state,
+        "entities": [str(item["name"]) for item in evidence],
+        "graph_evidence": evidence,
+    }
 
 
 def _validate(state: RAGState) -> RAGState:
@@ -94,6 +99,7 @@ def _generate(state: RAGState) -> RAGState:
     user_prompt = (
         f"Fuentes:\n{chr(10).join(context_blocks)}\n\n"
         f"Entidades relacionadas: {', '.join(state.get('entities', [])) or 'ninguna'}\n\n"
+        f"Evidencia del grafo (con procedencia): {state.get('graph_evidence', [])}\n\n"
         f"Pregunta: {state['question']}"
     )
 

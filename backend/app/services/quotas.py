@@ -1,4 +1,4 @@
-"""Servicio de cuotas por plan y almacenamiento (ADR-planes 20/500/1000, 1 GB)."""
+"""Servicio de cuotas por plan y almacenamiento (básico ilimitado, 500/1000, 1 GB)."""
 from datetime import date
 
 from sqlalchemy import func, select
@@ -52,7 +52,8 @@ def check_query_quota(org: Organization, db: Session) -> None:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Suscripción vencida: modo solo lectura")
     used = queries_used_this_month(org.id, db)
     limit = plan_quota(org.plan)
-    if used >= limit:
+    # El plan básico usa 0 como sentinel de cuota ilimitada.
+    if limit > 0 and used >= limit:
         detail = f"Cuota mensual agotada ({limit} consultas)"
         raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=detail)
 

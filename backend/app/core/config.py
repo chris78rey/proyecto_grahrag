@@ -47,8 +47,8 @@ class Settings(BaseSettings):
     smtp_password: str | None = None
     mail_from: str = "noreply@grahrag.local"
 
-    # Límites por plan (consultas/mes por organización)
-    plan_free_queries: int = 20
+    # 0 significa ilimitado para el plan básico durante las pruebas.
+    plan_free_queries: int = 0
     plan_intermediate_queries: int = 500
     plan_plus_queries: int = 1000
 

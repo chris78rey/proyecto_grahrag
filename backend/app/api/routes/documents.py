@@ -28,6 +28,10 @@ class DocumentOut(BaseModel):
     content_type: str
     size_bytes: int
     status: str
+    processing_stage: str | None = None
+    error_type: str | None = None
+    error_message: str | None = None
+    timings: dict[str, object] | None = None
     created_at: object
 
     model_config = {"from_attributes": True}
@@ -125,7 +129,7 @@ def delete_document(
     try:
         neo4j = Neo4jStore()
         try:
-            neo4j.delete_document(document_id)
+            neo4j.delete_document(document_id, org.id)
         finally:
             neo4j.close()
     except Exception:

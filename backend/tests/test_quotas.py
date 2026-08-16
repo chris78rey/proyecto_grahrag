@@ -1,4 +1,4 @@
-"""Tests del servicio de cuotas: 20/500/1000 consultas, gracia 7 días, solo lectura, 1 GB."""
+"""Tests del servicio de cuotas: básico ilimitado, 500/1000 consultas, gracia y 1 GB."""
 from datetime import date, timedelta
 
 import pytest
@@ -28,22 +28,34 @@ def _make_org(db: Session, plan: PlanType = PlanType.FREE) -> Organization:
 
 
 def test_plan_quotas() -> None:
-    assert plan_quota(PlanType.FREE) == 20
+    assert plan_quota(PlanType.FREE) == 0
     assert plan_quota(PlanType.INTERMEDIATE) == 500
     assert plan_quota(PlanType.PLUS) == 1000
 
 
-def test_free_plan_blocked_at_limit(db_session: Session) -> None:
+def test_free_plan_is_unlimited(db_session: Session) -> None:
     org = _make_org(db_session, PlanType.FREE)
     user = User(email="u@test.dev")
     db_session.add(user)
     db_session.flush()
-    for _ in range(20):
+    for _ in range(100):
+        db_session.add(QueryLog(organization_id=org.id, user_id=user.id, question="q"))
+    db_session.commit()
+
+    check_query_quota(org, db_session)  # El básico no se bloquea por cantidad de consultas.
+
+
+def test_limited_plan_blocked_at_limit(db_session: Session) -> None:
+    org = _make_org(db_session, PlanType.INTERMEDIATE)
+    user = User(email="u2@test.dev")
+    db_session.add(user)
+    db_session.flush()
+    for _ in range(500):
         db_session.add(QueryLog(organization_id=org.id, user_id=user.id, question="q"))
     db_session.commit()
 
     with pytest.raises(HTTPException) as exc:
-        check_query_quota(org, db_session)  # 20 usadas = límite → debe lanzar
+        check_query_quota(org, db_session)  # 500 usadas = límite → debe lanzar
     assert exc.value.status_code == 429
 
 

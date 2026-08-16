@@ -1,0 +1,527 @@
+{
+  ".omo/run-continuation/ses_ff9aa1c39ffe6VWFW72DRAas0J.json": {
+    "mtime": 1786812779.7000642,
+    "ast_hash": "0f7a302641031a0312635f4cd7f5f3c1",
+    "semantic_hash": "0f7a302641031a0312635f4cd7f5f3c1"
+  },
+  "inst.md": {
+    "mtime": 1786812553.902441,
+    "ast_hash": "2d80d4991efcc415e886d616110f4e0c",
+    "semantic_hash": "2d80d4991efcc415e886d616110f4e0c"
+  },
+  "skills-lock.json": {
+    "mtime": 1786815346.28244,
+    "ast_hash": "e85bda1ddb9fbeb8f32cdc619374716a",
+    "semantic_hash": ""
+  },
+  ".agents/skills/i-have-adhd/SKILL.md": {
+    "mtime": 1786815345.1083815,
+    "ast_hash": "62fc28fcb106faa5066574bb238bf957",
+    "semantic_hash": ""
+  },
+  ".agents/skills/i-have-adhd/agents/openai.yaml": {
+    "mtime": 1786815345.1093805,
+    "ast_hash": "9002b3c0529c61ac0c5dd6b59e9e1bf7",
+    "semantic_hash": ""
+  },
+  ".omo/drafts/arquitectura-graphrag-saas.md": {
+    "mtime": 1786814815.1301305,
+    "ast_hash": "00094c3e2847cc1fa72ff1183ee39d3c",
+    "semantic_hash": ""
+  },
+  ".omo/plans/arquitectura-graphrag-saas.md": {
+    "mtime": 1786814838.2149317,
+    "ast_hash": "839cfa3795f0ddd8096753feb2294094",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1786816804.840638,
+    "ast_hash": "02bf1ae5c8cecbfb6380a81fb0fba4da",
+    "semantic_hash": ""
+  },
+  ".opencode/opencode.json": {
+    "mtime": 1786815994.5106194,
+    "ast_hash": "f2ae21510d07365eb2bce8159272c7a0",
+    "semantic_hash": ""
+  },
+  ".opencode/plugins/graphify.js": {
+    "mtime": 1786815994.509616,
+    "ast_hash": "111287aed37970b605d3ab422d1c93ec",
+    "semantic_hash": ""
+  },
+  "backend/app/api/deps.py": {
+    "mtime": 1786819947.0360427,
+    "ast_hash": "02b3bff144adb2dc6240a1efcf16c717",
+    "semantic_hash": ""
+  },
+  "backend/app/api/routes/admin.py": {
+    "mtime": 1786819582.080838,
+    "ast_hash": "31f1c81e679e5317912a07810c8771bf",
+    "semantic_hash": ""
+  },
+  "backend/app/api/routes/auth.py": {
+    "mtime": 1786822437.2483213,
+    "ast_hash": "1f3231363afbe0007c10377ad0805a9a",
+    "semantic_hash": ""
+  },
+  "backend/app/api/routes/organizations.py": {
+    "mtime": 1786822391.0167265,
+    "ast_hash": "b1021d12d369689414d0b292a5883e27",
+    "semantic_hash": ""
+  },
+  "backend/app/api/routes/queries.py": {
+    "mtime": 1786820306.2863865,
+    "ast_hash": "8bd9890f6e011e445dcecb36aa54cefc",
+    "semantic_hash": ""
+  },
+  "backend/app/bot/__init__.py": {
+    "mtime": 1786819749.9580092,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "backend/app/bot/telegram.py": {
+    "mtime": 1786822214.4449186,
+    "ast_hash": "b3f3a4394f8d2a558dc340d48d9b017e",
+    "semantic_hash": ""
+  },
+  "backend/app/core/config.py": {
+    "mtime": 1786831905.9391582,
+    "ast_hash": "02557436773eca72459758967e56b6e4",
+    "semantic_hash": ""
+  },
+  "backend/app/core/security.py": {
+    "mtime": 1786820024.8563488,
+    "ast_hash": "2d6dbf0189d869be21b6d3d86134df57",
+    "semantic_hash": ""
+  },
+  "backend/app/db/session.py": {
+    "mtime": 1786819524.8188064,
+    "ast_hash": "d8dc664c1dc0610d5a8c4d49ef69987b",
+    "semantic_hash": ""
+  },
+  "backend/app/ingestion/__init__.py": {
+    "mtime": 1786819749.9620087,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "backend/app/ingestion/langchain_loader.py": {
+    "mtime": 1786829551.7390935,
+    "ast_hash": "6dd292df19c7f640dfb2676e308f39e3",
+    "semantic_hash": ""
+  },
+  "backend/app/main.py": {
+    "mtime": 1786822972.882445,
+    "ast_hash": "f889851ff1e20a372d6ad998a12270e8",
+    "semantic_hash": ""
+  },
+  "backend/app/models/__init__.py": {
+    "mtime": 1786837662.65739,
+    "ast_hash": "ca44b6adc9657dd686af58a22ba40301",
+    "semantic_hash": ""
+  },
+  "backend/app/observability/__init__.py": {
+    "mtime": 1786819749.9640095,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "backend/app/observability/langsmith.py": {
+    "mtime": 1786819739.5871484,
+    "ast_hash": "6dcb2e21297baeffefc108054acb1f80",
+    "semantic_hash": ""
+  },
+  "backend/app/orchestration/__init__.py": {
+    "mtime": 1786819749.9600089,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "backend/app/orchestration/langgraph_flow.py": {
+    "mtime": 1786829641.226726,
+    "ast_hash": "01105e35296eee0b743fa01ecf570ccb",
+    "semantic_hash": ""
+  },
+  "backend/app/schemas/auth.py": {
+    "mtime": 1786819996.021662,
+    "ast_hash": "a0af1f09da20427a843444f759d21de8",
+    "semantic_hash": ""
+  },
+  "backend/app/services/quotas.py": {
+    "mtime": 1786831905.9396727,
+    "ast_hash": "9c08292a1fcbeb37c4644ba9c9845783",
+    "semantic_hash": ""
+  },
+  "backend/app/storage/__init__.py": {
+    "mtime": 1786819749.9630096,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "backend/app/storage/neo4j_graph.py": {
+    "mtime": 1786840442.8260534,
+    "ast_hash": "13d37be9838a642372178434a2e2d7a8",
+    "semantic_hash": ""
+  },
+  "backend/app/storage/postgres.py": {
+    "mtime": 1786827153.05034,
+    "ast_hash": "aad5bcb0b920f85ba59b6098a244aeac",
+    "semantic_hash": ""
+  },
+  "backend/app/storage/s3_store.py": {
+    "mtime": 1786821114.878426,
+    "ast_hash": "1131c0124b8ebc76fac17de588b300fd",
+    "semantic_hash": ""
+  },
+  "backend/app/workers/__init__.py": {
+    "mtime": 1786819749.9620087,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "backend/app/workers/tasks.py": {
+    "mtime": 1786840213.7886364,
+    "ast_hash": "7dbfee40fa3a11459101b468b9778ea9",
+    "semantic_hash": ""
+  },
+  "backend/pyproject.toml": {
+    "mtime": 1786820166.249143,
+    "ast_hash": "f51b0c6cda1aafd11f566ecc402b23d5",
+    "semantic_hash": ""
+  },
+  "backend/tests/conftest.py": {
+    "mtime": 1786819996.6960475,
+    "ast_hash": "fc56589fc9327dd6303466c790e615ff",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_auth_rbac.py": {
+    "mtime": 1786819790.9866252,
+    "ast_hash": "fea4a7eb3d9d5ad95695da7e4c663d0a",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_contract.py": {
+    "mtime": 1786819931.7308836,
+    "ast_hash": "332fd40b012e2c734c5d9993de8ccfd1",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_quotas.py": {
+    "mtime": 1786831905.9406705,
+    "ast_hash": "1ec73e99380add3c5d3dff575d5c87f7",
+    "semantic_hash": ""
+  },
+  "tools/check_contract.py": {
+    "mtime": 1786819683.501962,
+    "ast_hash": "9131fc66de2b0177ef06de8db7f303f2",
+    "semantic_hash": ""
+  },
+  "architecture/contract.yaml": {
+    "mtime": 1786822024.698631,
+    "ast_hash": "09edb3bf45fec31979dad3d31922f0ac",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1786819889.8512964,
+    "ast_hash": "b0250bac076f81e070dbdf3f1b4e819c",
+    "semantic_hash": ""
+  },
+  "docs/adr/0001-multi-tenancy-por-organizacion.md": {
+    "mtime": 1786818628.5058837,
+    "ast_hash": "a76f195a955d3488de035b482a423449",
+    "semantic_hash": ""
+  },
+  "docs/adr/0002-pagos-manuales-con-comprobante.md": {
+    "mtime": 1786818631.4743094,
+    "ast_hash": "fd51db9c3a60ef40a4b5d75d66ef9bdf",
+    "semantic_hash": ""
+  },
+  "docs/adr/0003-proveedor-central-de-ia.md": {
+    "mtime": 1786818633.930833,
+    "ast_hash": "7e951cc49019a15c616de5c8aa4afd84",
+    "semantic_hash": ""
+  },
+  "docs/adr/0004-separacion-postgresql-neo4j.md": {
+    "mtime": 1786818637.1160488,
+    "ast_hash": "7b75b8fa12fdc7640ccca2e9b95ca2db",
+    "semantic_hash": ""
+  },
+  "docs/adr/0005-enforcement-arquitectonico-estricto.md": {
+    "mtime": 1786818644.846089,
+    "ast_hash": "81ec0c8a910a252411601c6a69eee44a",
+    "semantic_hash": ""
+  },
+  "docs/adr/0006-retencion-de-datos-30-dias.md": {
+    "mtime": 1786818647.2403963,
+    "ast_hash": "60ae41b6c2abc864d499ba55ba105f96",
+    "semantic_hash": ""
+  },
+  "docs/adr/0007-canales-web-y-telegram.md": {
+    "mtime": 1786818649.7865145,
+    "ast_hash": "8c38a5f1c6664e02cdaeb62f4528dad0",
+    "semantic_hash": ""
+  },
+  "docs/adr/0008-modelos-openrouter-openai-embeddings.md": {
+    "mtime": 1786818652.0787423,
+    "ast_hash": "7098380ad1d0029f45b70128959cfad7",
+    "semantic_hash": ""
+  },
+  "docs/architecture.md": {
+    "mtime": 1786818621.951089,
+    "ast_hash": "a6da39bba32a2edf63baecc5fe195d21",
+    "semantic_hash": ""
+  },
+  "backend/app/api/routes/documents.py": {
+    "mtime": 1786833461.6884644,
+    "ast_hash": "9012dc928d816ec62555690abc2ef35b",
+    "semantic_hash": ""
+  },
+  "backend/app/ingestion/embedder.py": {
+    "mtime": 1786825771.0564115,
+    "ast_hash": "3e40825d73f99807221541de50632885",
+    "semantic_hash": ""
+  },
+  "backend/app/ingestion/entity_extractor.py": {
+    "mtime": 1786837662.6533928,
+    "ast_hash": "bce3b2f4a11190dd4214f654232c55af",
+    "semantic_hash": ""
+  },
+  "backend/app/ingestion/text_extractor.py": {
+    "mtime": 1786829551.738093,
+    "ast_hash": "754147847ec55fedd0f5a09e491b29cd",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_graphrag_phase2.py": {
+    "mtime": 1786840312.5089545,
+    "ast_hash": "a90f1657e1a2070dfef5601f748c0341",
+    "semantic_hash": ""
+  },
+  "backend/tmp/orgs/1/docs/e84c79c8e87e4039af50f216c52ac624.md": {
+    "mtime": 1786821100.7590666,
+    "ast_hash": "4202f647a0d4b10bd5b94ad5083a3195",
+    "semantic_hash": ""
+  },
+  "frontend/app/dashboard/page.tsx": {
+    "mtime": 1786821857.6249726,
+    "ast_hash": "e82e56ffcbd6b3763d293e0e2288bb0e",
+    "semantic_hash": ""
+  },
+  "frontend/app/layout.tsx": {
+    "mtime": 1786821548.7204568,
+    "ast_hash": "6e3f6f5dc012eb856a30be62c9dc90f6",
+    "semantic_hash": ""
+  },
+  "frontend/app/organizations/[orgId]/chat/page.tsx": {
+    "mtime": 1786821628.8869767,
+    "ast_hash": "30be10fe5c67cdecee1a7d4b3b7760c5",
+    "semantic_hash": ""
+  },
+  "frontend/app/organizations/[orgId]/chat/panel.tsx": {
+    "mtime": 1786821628.2183368,
+    "ast_hash": "366a4e4dd9636b637b7e5e8471257929",
+    "semantic_hash": ""
+  },
+  "frontend/app/organizations/[orgId]/documents/page.tsx": {
+    "mtime": 1786821613.5123334,
+    "ast_hash": "81476e37d041cc64fd2ddfae71c36113",
+    "semantic_hash": ""
+  },
+  "frontend/app/organizations/[orgId]/documents/panel.tsx": {
+    "mtime": 1786837662.6583908,
+    "ast_hash": "25ef8e21e1ee86ce5193c1da7a35fe77",
+    "semantic_hash": ""
+  },
+  "frontend/app/page.tsx": {
+    "mtime": 1786821642.1365452,
+    "ast_hash": "1c13e99785a28b29c34e2b266ce252a0",
+    "semantic_hash": ""
+  },
+  "frontend/eslint.config.mjs": {
+    "mtime": 1786821273.828792,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": ""
+  },
+  "frontend/lib/api.ts": {
+    "mtime": 1786827153.0573394,
+    "ast_hash": "75a93d73bc65acba9856c82761306720",
+    "semantic_hash": ""
+  },
+  "frontend/lib/types.ts": {
+    "mtime": 1786837662.65739,
+    "ast_hash": "1e5c394f7e75855a203821309aff8b01",
+    "semantic_hash": ""
+  },
+  "frontend/next-env.d.ts": {
+    "mtime": 1786830419.5346503,
+    "ast_hash": "8195d2c60ce847a459ae9d308d6a5724",
+    "semantic_hash": ""
+  },
+  "frontend/next.config.ts": {
+    "mtime": 1786821274.033947,
+    "ast_hash": "9b77af189a21a7a64e4bd7a426f64176",
+    "semantic_hash": ""
+  },
+  "frontend/postcss.config.mjs": {
+    "mtime": 1786821273.8760118,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": ""
+  },
+  "frontend/proxy.ts": {
+    "mtime": 1786821636.6275313,
+    "ast_hash": "4eadcce2ae1f3a29ae7028e084f7d39c",
+    "semantic_hash": ""
+  },
+  "frontend/CLAUDE.md": {
+    "mtime": 1786821274.530415,
+    "ast_hash": "5c27369b226fcf2be8a6cfe52224e767",
+    "semantic_hash": ""
+  },
+  "frontend/README.md": {
+    "mtime": 1786821273.7817416,
+    "ast_hash": "f15aaa42d5d299d091b1171097ea56ad",
+    "semantic_hash": ""
+  },
+  "frontend/public/file.svg": {
+    "mtime": 1786821273.8897188,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": ""
+  },
+  "frontend/public/globe.svg": {
+    "mtime": 1786821273.9102056,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": ""
+  },
+  "frontend/public/next.svg": {
+    "mtime": 1786821273.9405394,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": ""
+  },
+  "frontend/public/vercel.svg": {
+    "mtime": 1786821273.9617317,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": ""
+  },
+  "frontend/public/window.svg": {
+    "mtime": 1786821273.982906,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": ""
+  },
+  "backend/app/api/routes/invitations.py": {
+    "mtime": 1786822384.6601837,
+    "ast_hash": "8ea029bd9a4c173916a8403c15676391",
+    "semantic_hash": ""
+  },
+  "backend/app/services/email.py": {
+    "mtime": 1786822143.344182,
+    "ast_hash": "2352ebe3f6013221daf436e3083a4f5b",
+    "semantic_hash": ""
+  },
+  "backend/app/services/telegram_link.py": {
+    "mtime": 1786822417.1624238,
+    "ast_hash": "bc465d2ae3e3825e9be15f3ad11801eb",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_phase4_channels.py": {
+    "mtime": 1786822573.1940808,
+    "ast_hash": "1fde21c5c5c685afa8523317bdc762b9",
+    "semantic_hash": ""
+  },
+  "backend/tmp/1-Viaje ida y Regreso Tonsupa.pdf": {
+    "mtime": 1786823820.0359068,
+    "ast_hash": "d3c15ed15ae2169d51bb7b3f9e13e451",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_sanitize_text.py": {
+    "mtime": 1786825460.008071,
+    "ast_hash": "08c98a9193075dff1db584ef05e3b012",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_204835_por_qu\u00e9_el_chat_mostraba_fuente_insuficiente_aunqu.md": {
+    "mtime": 1786826915.62847,
+    "ast_hash": "2de4ff5a6245907b692c9147580bfc8b",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/2/docs/6876b799ee6d478194a3d3c2dedbac07.pdf": {
+    "mtime": 1786826094.301234,
+    "ast_hash": "a779fe2aa7e6ef017d43d9c072f7b0ef",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_205731_por_qu\u00e9_la_eliminaci\u00f3n_de_documentos_no_funcionaba.md": {
+    "mtime": 1786827451.8247626,
+    "ast_hash": "2942862b6be4a898085756d4f639bb85",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_210853_por_qu\u00e9_el_bot\u00f3n_de_eliminar_no_quitaba_el_documen.md": {
+    "mtime": 1786828133.6971989,
+    "ast_hash": "8a78ee87c87c02cee6a3c316c186b968",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/8f42e1cdcf864dff8984474e8ae55b71.pdf": {
+    "mtime": 1786828249.072265,
+    "ast_hash": "13d8d8ceac4a4b0f90a895d6845d6b92",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_211656_por_qu\u00e9_el_chat_mostraba_failed_to_fetch_al_consul.md": {
+    "mtime": 1786828616.0753236,
+    "ast_hash": "4d1213e98ec29e403c3c94cc4b7e5466",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_212038_la_clave_nueva_estaba_en_backend__env_pero_el_chat.md": {
+    "mtime": 1786828838.609127,
+    "ast_hash": "d688322d85c10c632e1ce1a40694cd46",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/3/docs/dc368c24a8aa40c9a74fad7a8e4ed10a.pdf": {
+    "mtime": 1786829415.041423,
+    "ast_hash": "13d8d8ceac4a4b0f90a895d6845d6b92",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_213640_c\u00f3mo_convertir_el_rag_vectorial_con_neo4j_en_un_g.md": {
+    "mtime": 1786829800.6904252,
+    "ast_hash": "5d1a0dc8f5bd3cf8d925b79332f9d6ff",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/4/docs/125659d1dc8545098d602be2c12eb0e6.pdf": {
+    "mtime": 1786830619.5738554,
+    "ast_hash": "d3c15ed15ae2169d51bb7b3f9e13e451",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_220941_por_qu\u00e9_los_pdfs_grandes_quedan_en_fall\u00f3_sin_detal.md": {
+    "mtime": 1786831781.2493777,
+    "ast_hash": "325caca28bfa7a2d729faa0d80d3aad2",
+    "semantic_hash": ""
+  },
+  "backend/sql/001_document_observability.sql": {
+    "mtime": 1786833478.0507317,
+    "ast_hash": "59809f28547a99302df75adc398b3330",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_221352_quitar_la_cuota_de_20_consultas_del_plan_b\u00e1sico_du.md": {
+    "mtime": 1786832032.3150113,
+    "ast_hash": "097e8faaf7539892daf18ce0ff6b9551",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_222151_openrouter_mostraba_clave_inv\u00e1lida_aunque_backend.md": {
+    "mtime": 1786832511.8539176,
+    "ast_hash": "e101dc31d605be33a3005314ef06e8df",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_231554_por_qu\u00e9_los_documentos_grandes_fallaban_y_la_inter.md": {
+    "mtime": 1786835754.1617794,
+    "ast_hash": "61050b48a071dd5173ca5b812109fb46",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_234150_consultar_a_un_llm_superior_sobre_c\u00f3mo_hacer_m\u00e1s_e.md": {
+    "mtime": 1786837310.143102,
+    "ast_hash": "68a2a8dd90f90f687da4488c063a5a45",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/4e69470a225e4ba7b863a992eb636127.pdf": {
+    "mtime": 1786836263.761094,
+    "ast_hash": "3aa009fdff04c007dfd7224886b46c85",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260815_235346_optimizar_extracci\u00f3n_sem\u00e1ntica_de_la_ingesta.md": {
+    "mtime": 1786838026.791926,
+    "ast_hash": "75d8368cf1a3d06da9c9d9ad096567b4",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/c0887a2f1c9d4cf7b4c00c5876212cf6.pdf": {
+    "mtime": 1786838907.65949,
+    "ast_hash": "9aaec939be00835cc54d726bb25e40dc",
+    "semantic_hash": ""
+  }
+}

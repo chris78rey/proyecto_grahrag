@@ -164,7 +164,13 @@ class Document(Base):
     content_type: Mapped[str] = mapped_column(String(120), nullable=False)
     size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
     storage_key: Mapped[str] = mapped_column(String(500), nullable=False)
-    status: Mapped[str] = mapped_column(String(30), default="pending", nullable=False)  # pending|indexing|ready|failed
+    status: Mapped[str] = mapped_column(
+        String(30), default="pending", nullable=False
+    )  # pending|extracting|vector_processing|vector_ready|graph_processing|ready|failed
+    processing_stage: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    error_type: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    timings: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     organization: Mapped[Organization] = relationship(back_populates="documents")

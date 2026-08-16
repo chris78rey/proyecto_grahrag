@@ -51,7 +51,16 @@ export default function DocumentsPanel({ organizationId }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [organizationId]);
+  }, [load, organizationId]);
+
+  useEffect(() => {
+    if (!docs.some((doc) => doc.status === "pending" || doc.status === "extracting" || doc.status === "vector_processing" || doc.status === "vector_ready" || doc.status === "graph_processing")) return;
+
+    const interval = window.setInterval(() => {
+      void load();
+    }, 2500);
+    return () => window.clearInterval(interval);
+  }, [docs, load]);
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -114,14 +123,29 @@ export default function DocumentsPanel({ organizationId }: Props) {
         <p className="text-sm text-gray-500">Sin documentos. Sube el primero para poder consultarlo.</p>
       ) : (
         <ul className="space-y-2">
-          {docs.map((doc) => (
-            <li key={doc.id} className="flex items-center justify-between rounded-md border border-gray-200 p-3">
-              <div>
+          {docs.map((doc) => {
+            const processing = doc.status === "pending" || doc.status === "extracting" || doc.status === "vector_processing" || doc.status === "vector_ready" || doc.status === "graph_processing";
+            const statusLabel = {
+              pending: "En cola",
+              extracting: "Extrayendo",
+              vector_processing: "Generando vectores",
+              vector_ready: "Consultable",
+              graph_processing: "Construyendo grafo",
+              ready: "Listo",
+              failed: "Falló",
+            }[doc.status] ?? doc.status;
+
+            return (
+            <li key={doc.id} className="rounded-md border border-gray-200 p-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
                 <p className="font-medium">{doc.filename}</p>
                 <p className="text-xs text-gray-500">{formatBytes(doc.size_bytes)}</p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">{doc.status}</span>
+                <span className={`rounded-full px-2 py-0.5 text-xs ${
+                  doc.status === "failed" ? "bg-red-50 text-red-600" : "bg-gray-100 text-gray-600"
+                }`}>{statusLabel}</span>
                 <button
                   type="button"
                   onClick={() => void handleDelete(doc)}
@@ -131,8 +155,27 @@ export default function DocumentsPanel({ organizationId }: Props) {
                   {deletingId === doc.id ? "Eliminando…" : "Eliminar"}
                 </button>
               </div>
+              </div>
+              {processing && (
+                <div className="mt-3" aria-label="Procesando documento" role="progressbar">
+                  <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+                    <div className="h-full w-1/3 animate-pulse rounded-full bg-blue-600" />
+                  </div>
+                  <p className="mt-1 text-xs text-gray-500">
+                    {doc.status === "pending" ? "Esperando turno…" : `Etapa: ${doc.processing_stage ?? "procesando"}…`}
+                  </p>
+                </div>
+              )}
+              {doc.status === "failed" && (
+                <div className="mt-3 rounded-md bg-red-50 p-2 text-xs text-red-700">
+                  <p><span className="font-semibold">Etapa:</span> {doc.processing_stage ?? "desconocida"}</p>
+                  <p><span className="font-semibold">Error:</span> {doc.error_type ?? "Error de procesamiento"}</p>
+                  <p className="break-words">{doc.error_message ?? "El worker no dejó detalle adicional."}</p>
+                </div>
+              )}
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </main>

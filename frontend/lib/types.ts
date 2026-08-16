@@ -30,7 +30,11 @@ export interface DocumentItem {
   filename: string;
   content_type: string;
   size_bytes: number;
-  status: string;
+  status: "pending" | "extracting" | "vector_processing" | "vector_ready" | "graph_processing" | "ready" | "failed" | string;
+  processing_stage?: string | null;
+  error_type?: string | null;
+  error_message?: string | null;
+  timings?: Record<string, number> | null;
   created_at: string;
 }
 
