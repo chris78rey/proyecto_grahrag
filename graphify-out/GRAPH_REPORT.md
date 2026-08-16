@@ -1,16 +1,16 @@
-# Graph Report - proyecto_grahrag  (2026-08-15)
+# Graph Report - proyecto_grahrag  (2026-08-16)
 
 ## Corpus Check
-- 83 files · ~19,721 words
+- 84 files · ~500,797 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 567 nodes · 854 edges · 64 communities (49 shown, 15 thin omitted)
-- Extraction: 83% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 145 edges (avg confidence: 0.72)
+- 571 nodes · 836 edges · 65 communities (47 shown, 18 thin omitted)
+- Extraction: 86% EXTRACTED · 14% INFERRED · 0% AMBIGUOUS · INFERRED: 118 edges (avg confidence: 0.74)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0c72e013`
+- Built from commit: `1092b46c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -53,6 +53,7 @@
 - [[_COMMUNITY_Community 41|Community 41]]
 - [[_COMMUNITY_Community 42|Community 42]]
 - [[_COMMUNITY_Community 43|Community 43]]
+- [[_COMMUNITY_Community 44|Community 44]]
 - [[_COMMUNITY_Community 60|Community 60]]
 - [[_COMMUNITY_Community 61|Community 61]]
 - [[_COMMUNITY_Community 62|Community 62]]
@@ -72,16 +73,16 @@
 - [[_COMMUNITY_Community 77|Community 77]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `Base` - 17 edges
-2. `Neo4jStore` - 17 edges
-3. `get_settings()` - 16 edges
-4. `index_document()` - 15 edges
-5. `EmailPayload` - 14 edges
-6. `extract_semantic_graph_batch()` - 13 edges
-7. `OrganizationMember` - 13 edges
-8. `Arquitectura — GraphRAG SaaS para Documentación Empresarial` - 13 edges
-9. `_make_org()` - 12 edges
-10. `run_query()` - 11 edges
+1. `Neo4jStore` - 17 edges
+2. `get_settings()` - 16 edges
+3. `EmailPayload` - 14 edges
+4. `extract_semantic_graph_batch()` - 13 edges
+5. `OrganizationMember` - 13 edges
+6. `Arquitectura — GraphRAG SaaS para Documentación Empresarial` - 13 edges
+7. `_make_org()` - 12 edges
+8. `index_document()` - 11 edges
+9. `run_query()` - 11 edges
+10. `check_query_quota()` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `test_contract_has_10_components()` --calls--> `load_contract()`  [INFERRED]
@@ -90,10 +91,10 @@
   backend/tests/test_contract.py → tools/check_contract.py
 - `test_contract_has_3_gates()` --calls--> `load_contract()`  [INFERRED]
   backend/tests/test_contract.py → tools/check_contract.py
-- `invite_member()` --calls--> `generate_invitation_token()`  [INFERRED]
-  backend/app/api/routes/organizations.py → backend/app/api/deps.py
-- `InvitationOrgOut` --uses--> `UserOut`  [INFERRED]
-  backend/app/api/routes/invitations.py → backend/app/schemas/auth.py
+- `test_normalize_semantic_extraction_accepts_provider_entity_aliases()` --calls--> `_normalize_extraction()`  [INFERRED]
+  backend/tests/test_graphrag_phase2.py → backend/app/ingestion/entity_extractor.py
+- `test_normalize_semantic_extraction_preserves_relation_provenance()` --calls--> `_normalize_extraction()`  [INFERRED]
+  backend/tests/test_graphrag_phase2.py → backend/app/ingestion/entity_extractor.py
 
 ## Import Cycles
 - 1-file cycle: `backend/app/observability/langsmith.py -> backend/app/observability/langsmith.py`
@@ -103,19 +104,19 @@
 - **Flujo de ingesta: upload -> S3 -> Celery -> chunking -> embeddings -> Neo4j** — docs_architecture_flujo_ingesta, docs_architecture_experiencia_cliente, docs_architecture_ingestion_workers, docs_architecture_conocimiento_datos, docs_architecture_s3, docs_architecture_openai_embeddings, architecture_contract_api_orquestacion_langchain [EXTRACTED 1.00]
 - **Enforcement estricto: ADR-0005 + contract.yaml gates bloquean componentes sin codigo/prueba/telemetria** — docs_adr_0005_enforcement_arquitectonico_estricto_enforcementestricto, architecture_contract_gate_codigo, architecture_contract_gate_prueba, architecture_contract_gate_telemetria, architecture_contract_experiencia_cliente_web_nextjs, architecture_contract_api_orquestacion_langgraph, architecture_contract_conocimiento_datos_neo4j, architecture_contract_observabilidad_langsmith [EXTRACTED 1.00]
 
-## Communities (64 total, 15 thin omitted)
+## Communities (65 total, 18 thin omitted)
 
 ### Community 0 - "Ingesta y Almacenamiento"
-Cohesion: 0.06
-Nodes (50): get_settings(), Embedder, Embeddings vía OpenAI o OpenRouter (ADR-0008).  Prioridad: si OPENAI_API_KEY exi, _batch_prompt(), _coerce_provider_payload(), create_semantic_client(), extract_entities(), extract_relations() (+42 more)
+Cohesion: 0.08
+Nodes (27): extract_entities(), extract_relations(), _expand(), _generate(), RAGState, Orquestación del flujo de consulta GraphRAG con LangGraph (componente api-orques, Búsqueda semántica en pgvector: embebe la pregunta y recupera fragmentos del ten, Amplía contexto recorriendo entidades relacionadas en Neo4j. (+19 more)
 
 ### Community 1 - "Proveedores de IA y Generación"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Por qué el chat mostraba fuente insuficiente aunque el proyecto estaba corriendo, Source Nodes
 
 ### Community 2 - "Community 2"
-Cohesion: 0.15
-Nodes (14): delete_document(), DocumentOut, list_documents(), Organization, Session, User, Rutas de documentos: subida, listado y eliminación (multi-tenant, ADR-0001)., upload_document() (+6 more)
+Cohesion: 0.11
+Nodes (15): Base, get_db(), Session, Motor y sesión de SQLAlchemy., delete_document_chunks(), EmbeddingRow, Any, Session (+7 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.40
@@ -130,28 +131,24 @@ Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Por qué el botón de eliminar no quitaba el documento, Source Nodes
 
 ### Community 6 - "Community 6"
-Cohesion: 0.42
-Nodes (8): bind_telegram(), create_link_token(), _is_expired(), datetime, Session, User, Vinculación de Telegram a identidad existente vía token (ADR-0007).  Flujo: el u, _utcnow()
+Cohesion: 0.15
+Nodes (12): Bot de Telegram: canal de consulta del asistente (componente experiencia-cliente, Polling simple para desarrollo. En producción se usa webhook., Procesa un mensaje. `db` es una Session SQLAlchemy., TelegramBot, bind_telegram(), create_link_token(), _is_expired(), datetime (+4 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Por qué el chat mostraba Failed to fetch al consultar una fuente lista, Source Nodes
 
 ### Community 8 - "Community 8"
-Cohesion: 0.09
-Nodes (38): create_organization(), invite_member(), InviteOut, InviteRequest, list_members(), list_organizations(), MemberOut, OrganizationCreate (+30 more)
+Cohesion: 0.10
+Nodes (38): approve_payment(), ApprovePaymentRequest, list_payments(), list_tenants(), PaymentOut, Organization, Session, User (+30 more)
 
 ### Community 9 - "Community 9"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: La clave nueva estaba en backend/.env pero el chat seguía usando otra, Source Nodes
 
 ### Community 10 - "Community 10"
-Cohesion: 0.12
-Nodes (28): Bot de Telegram: canal de consulta del asistente (componente experiencia-cliente, Polling simple para desarrollo. En producción se usa webhook., Procesa un mensaje. `db` es una Session SQLAlchemy., TelegramBot, QueryLog, can_query(), check_query_quota(), check_storage_quota() (+20 more)
-
-### Community 11 - "Community 11"
-Cohesion: 0.14
-Nodes (20): Base, get_db(), Session, Motor y sesión de SQLAlchemy., Invitation, InvitationStatus, Organization, OrgRole (+12 more)
+Cohesion: 0.11
+Nodes (38): Invitation, InvitationStatus, Organization, PaymentStatus, PlanType, QueryLog, Modelos de dominio: Organization, User, Invitation, Subscription, PaymentProof,, Token de vinculación de Telegram a una identidad existente (ADR-0007). (+30 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.12
@@ -162,16 +159,16 @@ Cohesion: 0.21
 Nodes (13): Path, Tests del enforcement del contrato (ADR-0005)., gate-codigo: los 10 módulos obligatorios deben existir en el repo real., test_all_obligatory_modules_exist(), test_contract_has_10_components(), test_contract_has_3_gates(), test_contract_is_strict(), check_gate_codigo() (+5 more)
 
 ### Community 14 - "Community 14"
-Cohesion: 0.11
-Nodes (16): accept_invitation(), InvitationOrgOut, Session, User, Rutas de invitaciones (sin prefijo): aceptación por token con expiración., Acepta una invitación: crea la membresía y marca la invitación como aceptada., create_app(), LangSmithTracer (+8 more)
+Cohesion: 0.09
+Nodes (23): generate_invitation_token(), get_current_user(), Organization, Session, User, Dependencias de autenticación y RBAC multi-tenant., require_org_role(), require_superadmin() (+15 more)
 
 ### Community 15 - "Community 15"
-Cohesion: 0.10
-Nodes (21): Chunker, DocumentChunk, Carga y fragmentación de documentos con LangChain (componente api-orquestacion.l, Fragmenta páginas y conserva la página de origen de cada chunk., delete_document_chunks(), EmbeddingRow, Any, Session (+13 more)
+Cohesion: 0.06
+Nodes (38): Embedder, Embeddings vía OpenAI o OpenRouter (ADR-0008).  Prioridad: si OPENAI_API_KEY exi, _batch_prompt(), _coerce_provider_payload(), create_semantic_client(), extract_semantic_graph(), extract_semantic_graph_batch(), _is_authentication_error() (+30 more)
 
 ### Community 16 - "Community 16"
-Cohesion: 0.27
-Nodes (10): approve_payment(), ApprovePaymentRequest, list_payments(), list_tenants(), PaymentOut, Organization, Session, User (+2 more)
+Cohesion: 0.13
+Nodes (13): get_settings(), Configuración central del backend (Pydantic Settings)., Settings, LangSmithTracer, Integración con LangSmith: trazabilidad y telemetría (componente observabilidad., Registra una traza de consulta en LangSmith. No-op si LangSmith no está configur, EmailPayload, EmailService (+5 more)
 
 ### Community 17 - "Community 17"
 Cohesion: 0.35
@@ -218,7 +215,7 @@ Cohesion: 0.29
 Nodes (6): ADR-0008: Modelos OpenRouter + OpenAI Embeddings, Alternativas consideradas, Consecuencias, Contexto, Decisión, Estado: Aceptado
 
 ### Community 29 - "Community 29"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (14): Message, Props, Props, api, ApiError, getToken(), request(), DocumentItem (+6 more)
 
 ### Community 36 - "Community 36"
@@ -229,10 +226,6 @@ Nodes (4): Answer, Outcome, Q: Quitar la cuota de 20 consultas del plan básico 
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: OpenRouter mostraba clave inválida aunque backend/.env tenía una clave válida, Source Nodes
 
-### Community 38 - "Community 38"
-Cohesion: 0.27
-Nodes (9): generate_invitation_token(), get_current_user(), Organization, Session, User, Dependencias de autenticación y RBAC multi-tenant., require_org_role(), require_superadmin() (+1 more)
-
 ### Community 39 - "Community 39"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Por qué los documentos grandes fallaban y la interfaz mostraba etapa desconocida, Source Nodes
@@ -242,8 +235,8 @@ Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Consultar a un LLM superior sobre cómo hacer más eficiente y rápida la carga de fuentes en este GraphRAG, Source Nodes
 
 ### Community 41 - "Community 41"
-Cohesion: 0.21
-Nodes (4): Neo4jStore, Any, Acceso a Neo4j: entidades, relaciones y procedencia GraphRAG., Guarda el grafo por lotes, preservando evidencia exacta por relación.
+Cohesion: 0.12
+Nodes (15): Any, delete_document(), DocumentOut, list_documents(), Organization, Session, Rutas de documentos: subida, listado y eliminación (multi-tenant, ADR-0001)., upload_document() (+7 more)
 
 ### Community 42 - "Community 42"
 Cohesion: 0.50
@@ -266,24 +259,24 @@ Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
 ## Knowledge Gaps
-- **108 isolated node(s):** `grahrag-backend`, `geistSans`, `geistMono`, `metadata`, `Props` (+103 more)
+- **110 isolated node(s):** `PaymentStatus`, `InvitationStatus`, `Props`, `User`, `Invitation` (+105 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `get_settings()` connect `Ingesta y Almacenamiento` to `Community 2`, `Community 8`, `Community 72`, `Community 10`, `Community 41`, `Community 14`?**
-  _High betweenness centrality (0.106) - this node is a cross-community bridge._
-- **Why does `OrganizationMember` connect `Community 8` to `Community 2`, `Community 38`, `Community 11`, `Community 14`, `Community 17`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
-- **Why does `index_document()` connect `Community 15` to `Ingesta y Almacenamiento`, `Community 41`, `Community 2`, `Community 4`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
-- **Are the 15 inferred relationships involving `Base` (e.g. with `Document` and `Invitation`) actually correct?**
-  _`Base` has 15 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `get_settings()` connect `Community 16` to `Ingesta y Almacenamiento`, `Community 2`, `Community 6`, `Community 72`, `Community 41`, `Community 10`, `Community 14`, `Community 15`?**
+  _High betweenness centrality (0.132) - this node is a cross-community bridge._
+- **Why does `Neo4jStore` connect `Community 41` to `Ingesta y Almacenamiento`, `Community 15`?**
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+- **Why does `OrganizationMember` connect `Community 8` to `Community 41`, `Community 10`, `Community 14`, `Community 17`?**
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `Neo4jStore` (e.g. with `delete_document()` and `DocumentOut`) actually correct?**
   _`Neo4jStore` has 7 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 14 inferred relationships involving `get_settings()` (e.g. with `upload_document()` and `.__init__()`) actually correct?**
   _`get_settings()` has 14 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 9 inferred relationships involving `index_document()` (e.g. with `Embedder` and `create_semantic_client()`) actually correct?**
-  _`index_document()` has 9 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 10 inferred relationships involving `EmailPayload` (e.g. with `request_magic_link()` and `invite_member()`) actually correct?**
+  _`EmailPayload` has 10 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 3 inferred relationships involving `extract_semantic_graph_batch()` (e.g. with `get_settings()` and `_extract_semantic_batches()`) actually correct?**
+  _`extract_semantic_graph_batch()` has 3 INFERRED edges - model-reasoned connections that need verification._

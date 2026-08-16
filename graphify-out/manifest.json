@@ -519,14 +519,189 @@
     "ast_hash": "75d8368cf1a3d06da9c9d9ad096567b4",
     "semantic_hash": ""
   },
-  "backend/data/documents/grahrag-documents/orgs/1/docs/c0887a2f1c9d4cf7b4c00c5876212cf6.pdf": {
-    "mtime": 1786838907.65949,
-    "ast_hash": "9aaec939be00835cc54d726bb25e40dc",
-    "semantic_hash": ""
-  },
   "graphify-out/memory/query_20260816_003456_por_que_documentos_largos_fallaban_al_escribir_en.md": {
     "mtime": 1786840496.8242393,
     "ast_hash": "5396916c4e14f0f076898386ff620f19",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/0a2593199906439a86428a1cc6dfc4d6.txt": {
+    "mtime": 1786845070.331148,
+    "ast_hash": "ceac1bf37959ae4e32f2352fbfb2af4f",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/0bc93be4829b49d692344ada7e693117.txt": {
+    "mtime": 1786845078.5270114,
+    "ast_hash": "d09257969596908391491381a8df7ec4",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/1805179dfd9e4e96aab973d41a164814.txt": {
+    "mtime": 1786845056.827864,
+    "ast_hash": "f17313a4924315f33ca9d1d1c87552d2",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/29715adc1a3e4cf7950031ea33cd157f.txt": {
+    "mtime": 1786844984.9255173,
+    "ast_hash": "3146e4ac61429b59b5757e37218c39ee",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/2a800963b00b4cdab8cf3047ecde4b6b.txt": {
+    "mtime": 1786844968.2444448,
+    "ast_hash": "a83228e46aa3a59e31629324a125eeea",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/32c20da9f4f544cf817df429ba792d3a.md": {
+    "mtime": 1786846302.0314062,
+    "ast_hash": "36a169051072b5afb8fdc9e0602df7f8",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/3e5e66b7be204d6ea450ef1d7d066942.txt": {
+    "mtime": 1786845030.8388517,
+    "ast_hash": "8be782a5476457c61867a4f2fde164be",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/5362ece198214a3a809e13b105fcf827.txt": {
+    "mtime": 1786844954.3536732,
+    "ast_hash": "be7ca1c40852a9199e31290140b15c3e",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/543c8555ad20460a96796e049f540ae8.txt": {
+    "mtime": 1786845041.6397512,
+    "ast_hash": "671651184b2f93e34d2a4cef354f880c",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/57d173b69e894a31a67418dff2149d0e.txt": {
+    "mtime": 1786844988.9948492,
+    "ast_hash": "9679e0f9530904a54944555b402e74a5",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/59c19182cf8f4439a63cba95a8dfe272.txt": {
+    "mtime": 1786845083.8937867,
+    "ast_hash": "9df042abeddebcb60e6e1e0849dcca7a",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/6a04ba34db8b471ab5dcfde029246da5.txt": {
+    "mtime": 1786845061.934435,
+    "ast_hash": "dfa4fc89c59dc2130526b07df4703067",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/6aebf95cea284939b5adb6436a0eb094.txt": {
+    "mtime": 1786844936.6736436,
+    "ast_hash": "3921af5ffc890a658022d36f139b3dae",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/7049bf5d1ff244bc820959a45a7cdfd4.txt": {
+    "mtime": 1786844940.570219,
+    "ast_hash": "e0b742bb9baaf0f48f976e77233b4bae",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/727351b47aba4cbeaef86363d486decf.txt": {
+    "mtime": 1786844996.9844189,
+    "ast_hash": "6143982f5cec1880635772e5658142b3",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/7b8a8d11c72f47c6a4b3bb1912635a2d.txt": {
+    "mtime": 1786845047.6114743,
+    "ast_hash": "b05d24695e5908e56932e03ff218967d",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/80e66b207a9f41ffa1ff46f9c5ea8d1a.txt": {
+    "mtime": 1786845013.9230382,
+    "ast_hash": "621c13f0f216a3c5b11001b249d51472",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/9c512d47c93540d5b182dded3398b790.txt": {
+    "mtime": 1786842306.1072035,
+    "ast_hash": "cc69bd5be958997b53bb5500bae19d02",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/a4903d4a69df4c50a07f9d687b35c7af.txt": {
+    "mtime": 1786845036.0554812,
+    "ast_hash": "78635ed3d8ac58bd959b395f3bcee287",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/aa8a0929bd5946899e4caa556845fc9a.txt": {
+    "mtime": 1786844964.1157887,
+    "ast_hash": "96c3b8c6cd22a512b0aee54b929f89cc",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/b4bc81db2187421085bf8e4511ab4e20.txt": {
+    "mtime": 1786845020.1713657,
+    "ast_hash": "219fb95ef1e2ab27684e9fe37d5f212d",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/b6a8cdbe92d34ba283a17be9ea1604f8.txt": {
+    "mtime": 1786844979.1901362,
+    "ast_hash": "4ba81ebe0d296aeb1d15d6507e9ac51e",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/ba9f4cf525ad4d3680d745ad1bd62085.txt": {
+    "mtime": 1786841935.0196254,
+    "ast_hash": "42854fc265c3bfb57536acf7cebc2136",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/c6ce98cef590409b8926b9e6c3d7e31c.txt": {
+    "mtime": 1786845066.3647995,
+    "ast_hash": "af632c56f52199bd84af79b7bd454ce6",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/c730209bfdd147899d028cf2327dde75.txt": {
+    "mtime": 1786844944.9319427,
+    "ast_hash": "d301fa479aa02ec136805c5118bd5527",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/c73e50de442049e5984dd360765359de.txt": {
+    "mtime": 1786845025.6182196,
+    "ast_hash": "35f714b5c586a3e3824384b5e7958d44",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/c78bd1234eff4a0d86506f1dd8692a01.txt": {
+    "mtime": 1786844992.9244027,
+    "ast_hash": "af5ae52f0681ded94921d26271e593bd",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/ca12016f4f08485db4216234cc903d4d.txt": {
+    "mtime": 1786845052.3752503,
+    "ast_hash": "34307ac71f9bccdae5d45b7dcf9751c1",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/cb20edb0b264413b91de941f51a81bf0.txt": {
+    "mtime": 1786840599.4141853,
+    "ast_hash": "4e8f8f24feac90c4051890b4e162b4c7",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/d6ccb0bc87744de58f8117ec70c306cf.txt": {
+    "mtime": 1786844960.286656,
+    "ast_hash": "6fb23f53b6a04c26b2592f9409ddeb5f",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/d8f18d00304d4a969eb8e4692a68626f.txt": {
+    "mtime": 1786845002.5966785,
+    "ast_hash": "eef4bcf84a8c111e4fb70cc19a30e472",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/e14aebe5ef984006b155f2df89608cb3.txt": {
+    "mtime": 1786844950.3846216,
+    "ast_hash": "0d7c4976ba9ecab3ed3d744a37307aaf",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/edae075f20bb4a4692c7e5686283808f.txt": {
+    "mtime": 1786844971.8522012,
+    "ast_hash": "c3c0e598563ee6ed8603f8eeca992ad4",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/f2009315650f45e28a40c9d3337870fc.txt": {
+    "mtime": 1786844855.0946226,
+    "ast_hash": "7eaad039a329b90a6be04bf67ea077c2",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/f37da7a851fe42fc8e09313d40071485.txt": {
+    "mtime": 1786845074.1636016,
+    "ast_hash": "5d1da734851378b2b2fe7842ed250ce9",
+    "semantic_hash": ""
+  },
+  "backend/data/documents/grahrag-documents/orgs/1/docs/fce8dbf9a9ec4fa19a1b4c3eb0e8c4f5.txt": {
+    "mtime": 1786845009.0685809,
+    "ast_hash": "487ebd8ea5a93a56a7e16819379ae3d8",
     "semantic_hash": ""
   }
 }
