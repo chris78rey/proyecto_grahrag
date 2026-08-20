@@ -276,6 +276,36 @@ def test_langgraph_flow_returns_warning_without_sources() -> None:
         assert result["answer"] == ""
 
 
+def test_expand_collects_entities_from_neo4j_evidence(monkeypatch) -> None:
+    from app.orchestration import langgraph_flow
+
+    class FakeGraph:
+        def expand_context_evidence(self, *_args: object, **_kwargs: object) -> list[dict[str, object]]:
+            return [
+                {"source": "Proveedor", "target": "Subasta inversa"},
+                {"source": "Subasta inversa", "target": "SERCOP"},
+            ]
+
+        def close(self) -> None:
+            return None
+
+    monkeypatch.setattr(
+        "app.ingestion.entity_extractor.extract_entities",
+        lambda *_args, **_kwargs: ["subasta"],
+    )
+    monkeypatch.setattr("app.storage.neo4j_graph.Neo4jStore", FakeGraph)
+
+    result = langgraph_flow._expand(
+        {
+            "question": "¿Qué es una subasta?",
+            "organization_id": 1,
+            "chunks": [{"content": "x"}],
+        }
+    )
+
+    assert result["entities"] == ["Proveedor", "Subasta inversa", "SERCOP"]
+
+
 def test_langgraph_flow_generates_with_citations() -> None:
     from app.orchestration.langgraph_flow import run_query_flow
 

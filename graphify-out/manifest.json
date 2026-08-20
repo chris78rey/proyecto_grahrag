@@ -135,8 +135,8 @@
     "semantic_hash": ""
   },
   "backend/app/orchestration/langgraph_flow.py": {
-    "mtime": 1786829641.226726,
-    "ast_hash": "01105e35296eee0b743fa01ecf570ccb",
+    "mtime": 1787188921.7282538,
+    "ast_hash": "d23444f28e09d12ab6d181eb4dc65cab",
     "semantic_hash": ""
   },
   "backend/app/schemas/auth.py": {
@@ -215,8 +215,8 @@
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1786819889.8512964,
-    "ast_hash": "b0250bac076f81e070dbdf3f1b4e819c",
+    "mtime": 1787188698.4970663,
+    "ast_hash": "f795e59768c1b8db74f15548f74e89e1",
     "semantic_hash": ""
   },
   "docs/adr/0001-multi-tenancy-por-organizacion.md": {
@@ -285,8 +285,8 @@
     "semantic_hash": ""
   },
   "backend/tests/test_graphrag_phase2.py": {
-    "mtime": 1786840312.5089545,
-    "ast_hash": "a90f1657e1a2070dfef5601f748c0341",
+    "mtime": 1787189120.8435798,
+    "ast_hash": "f0832939c0cd22da3b00dad4d101c802",
     "semantic_hash": ""
   },
   "backend/tmp/orgs/1/docs/e84c79c8e87e4039af50f216c52ac624.md": {
@@ -345,8 +345,8 @@
     "semantic_hash": ""
   },
   "frontend/next-env.d.ts": {
-    "mtime": 1786830419.5346503,
-    "ast_hash": "8195d2c60ce847a459ae9d308d6a5724",
+    "mtime": 1787188415.9453318,
+    "ast_hash": "aa94238a90e7d04b7a47ecc3145ba6a0",
     "semantic_hash": ""
   },
   "frontend/next.config.ts": {
@@ -702,6 +702,21 @@
   "backend/data/documents/grahrag-documents/orgs/1/docs/fce8dbf9a9ec4fa19a1b4c3eb0e8c4f5.txt": {
     "mtime": 1786845009.0685809,
     "ast_hash": "487ebd8ea5a93a56a7e16819379ae3d8",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260820_013701_el_frontend_muestra_failed_to_fetch_al_consultar_g.md": {
+    "mtime": 1787189821.5881069,
+    "ast_hash": "fc5ec1740fc3ffcd03cc839d654829e5",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260820_013702_backend__env_contiene_openrouter_api_key_pero_el_b.md": {
+    "mtime": 1787189822.1526759,
+    "ast_hash": "d6f629a10f77db72617c9ca1ab5123e0",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260820_013703_la_consulta_graphrag_falla_con_keyerror_name_al_ex.md": {
+    "mtime": 1787189823.2167096,
+    "ast_hash": "fa971632283a8e480af406c6532c5102",
     "semantic_hash": ""
   }
 }

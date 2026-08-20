@@ -21,6 +21,20 @@ class RAGState(TypedDict, total=False):
     warning: str | None
 
 
+def _evidence_entity_names(evidence: list[dict[str, object]]) -> list[str]:
+    """Extrae nombres de entidades de la evidencia devuelta por Neo4j."""
+    names: list[str] = []
+    seen: set[str] = set()
+    for item in evidence:
+        for key in ("source", "target", "name"):
+            value = str(item.get(key) or "").strip()
+            normalized = value.casefold()
+            if value and normalized not in seen:
+                names.append(value)
+                seen.add(normalized)
+    return names
+
+
 def _retrieve(state: RAGState) -> RAGState:
     """Búsqueda semántica en pgvector: embebe la pregunta y recupera fragmentos del tenant."""
     from app.db.session import SessionLocal
@@ -56,7 +70,7 @@ def _expand(state: RAGState) -> RAGState:
         graph.close()
     return {
         **state,
-        "entities": [str(item["name"]) for item in evidence],
+        "entities": _evidence_entity_names(evidence),
         "graph_evidence": evidence,
     }
 

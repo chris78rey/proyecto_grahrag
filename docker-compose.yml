@@ -44,6 +44,8 @@ services:
   backend:
     build:
       context: ./backend
+    env_file:
+      - ./backend/.env
     environment:
       DATABASE_URL: postgresql+psycopg://grahrag:grahrag@postgres:5432/grahrag
       REDIS_URL: redis://redis:6379/0
